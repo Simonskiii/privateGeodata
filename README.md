@@ -4,7 +4,16 @@
 
 > 本仓库仅收录**公开上游规则源与公共自定义规则集**，不包含任何节点、订阅 Token 或私密内网域名。
 
-## Release 产物直链
+## 直链地址
+
+### 1. `release` 分支直链（推荐用于 `honk` / `honk-android`，HTTP 200 无 302 重定向）
+
+- `geosite.dat`: `https://raw.githubusercontent.com/Simonskiii/privateGeodata/release/geosite.dat`
+- `geosite.dat.sha256sum`: `https://raw.githubusercontent.com/Simonskiii/privateGeodata/release/geosite.dat.sha256sum`
+- `geoip.dat`: `https://raw.githubusercontent.com/Simonskiii/privateGeodata/release/geoip.dat`
+- `geoip.dat.sha256sum`: `https://raw.githubusercontent.com/Simonskiii/privateGeodata/release/geoip.dat.sha256sum`
+
+### 2. GitHub Release 附件链接
 
 - `geosite.dat`: `https://github.com/Simonskiii/privateGeodata/releases/latest/download/geosite.dat`
 - `geosite.dat.sha256sum`: `https://github.com/Simonskiii/privateGeodata/releases/latest/download/geosite.dat.sha256sum`
@@ -16,11 +25,11 @@
 ```dae
 assets {
     geodata {
-        geosite: 'https://github.com/Simonskiii/privateGeodata/releases/latest/download/geosite.dat'
-        geoip:   'https://github.com/Simonskiii/privateGeodata/releases/latest/download/geoip.dat'
+        geosite: 'https://raw.githubusercontent.com/Simonskiii/privateGeodata/release/geosite.dat'
+        geoip:   'https://raw.githubusercontent.com/Simonskiii/privateGeodata/release/geoip.dat'
         route: Proxy
         auto_update: true
-        cron: '0 5 * * *'
+        cron: '20 4 * * *'
         checksum: true
     }
 }
