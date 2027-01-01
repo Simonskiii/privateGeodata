@@ -115,7 +115,9 @@ def encode_geosite_list(entries: list[tuple[str, list[tuple[int, str]]]]) -> byt
         site = bytearray()
         site.extend(_encode_field_bytes(1, code.upper().encode("utf-8")))
         for dtype, value in domains:
-            dom = _encode_field_varint(1, dtype) + _encode_field_bytes(2, value.encode("utf-8"))
+            # Always encode field 1 (Domain.type) explicitly, including Plain=0, for proto2/honk compatibility.
+            type_field = encode_varint((1 << 3) | 0) + encode_varint(dtype)
+            dom = type_field + _encode_field_bytes(2, value.encode("utf-8"))
             site.extend(_encode_field_bytes(2, dom))
         parts.extend(_encode_field_bytes(1, bytes(site)))
     return bytes(parts)

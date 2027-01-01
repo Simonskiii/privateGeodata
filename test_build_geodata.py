@@ -31,6 +31,7 @@ class ProtobufCodecTests(unittest.TestCase):
             ]),
         ]
         blob = bg.encode_geosite_list(entries)
+        self.assertIn(b"\x08\x00\x12\x07sci-hub", blob)
         decoded = bg.decode_geosite_list(blob)
         self.assertEqual(list(decoded.keys()), ["ADBLOCKMIHOMO", "CUSTOM_MIX"])
         self.assertEqual(decoded["CUSTOM_MIX"], entries[0][1])
