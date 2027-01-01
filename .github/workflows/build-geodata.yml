@@ -1,0 +1,71 @@
+name: Build and Publish Geodata
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'manifest.json'
+      - 'build_geodata.py'
+      - 'test_build_geodata.py'
+      - '.github/workflows/build-geodata.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-geodata
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests
+        run: python3 -m unittest -v
+
+      - name: Build geosite.dat and geoip.dat
+        run: python3 build_geodata.py --manifest manifest.json --output-dir dist
+
+      - name: Publish to latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest"
+          NOTES=$(python3 -c '
+          import json
+          s = json.load(open("dist/build-summary.json"))
+          gs, gi = s["geosite"], s["geoip"]
+          print("- `geosite.dat`: {} categories, {} bytes (`{}`)".format(gs["categories"], gs["bytes"], gs["sha256"]))
+          print("- `geoip.dat`: {} categories, {} bytes (`{}`)".format(gi["categories"], gi["bytes"], gi["sha256"]))
+          ')
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              dist/geosite.dat \
+              dist/geosite.dat.sha256sum \
+              dist/geoip.dat \
+              dist/geoip.dat.sha256sum \
+              dist/build-summary.json \
+              --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" \
+              dist/geosite.dat \
+              dist/geosite.dat.sha256sum \
+              dist/geoip.dat \
+              dist/geoip.dat.sha256sum \
+              dist/build-summary.json \
+              --title "Latest Geodata" \
+              --notes "$NOTES"
+          fi

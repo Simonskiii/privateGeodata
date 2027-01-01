@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "geosite": [
+    {
+      "tag": "download_mirror_direct",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.hf-mirror.com",
+        "+.modelscope.cn",
+        "+.modelscope.ai",
+        "+.gh-proxy.com",
+        "+.gh-proxy.org",
+        "+.ghfast.top",
+        "+.ghproxy.net",
+        "+.ghproxy.cn",
+        "github.akams.cn",
+        "testingcf.jsdelivr.net",
+        "fastly.jsdelivr.net",
+        "gcore.jsdelivr.net",
+        "+.kkgithub.com",
+        "+.bgithub.xyz",
+        "+.gitclone.com"
+      ]
+    },
+    {
+      "tag": "download_cdn",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com",
+        "github-releases.githubusercontent.com",
+        "codeload.github.com",
+        "pkg-containers.githubusercontent.com",
+        "cdn-lfs.hf.co",
+        "cdn-lfs-us-1.hf.co",
+        "cdn-lfs-eu-1.hf.co",
+        "+.xethub.hf.co"
+      ]
+    },
+    {
+      "tag": "lan_ntp_direct",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.lan",
+        "+.local",
+        "+.home.arpa",
+        "+.localdomain",
+        "+.pool.ntp.org",
+        "+.ntp.org.cn",
+        "time.apple.com",
+        "time-ios.apple.com",
+        "time.windows.com",
+        "+.srv.nintendo.net",
+        "xnotify.xboxlive.com"
+      ]
+    },
+    {
+      "tag": "stun_proxy",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "stun.cloudflare.com",
+        "stun.services.mozilla.com",
+        "stun.nextcloud.com",
+        "stun.twilio.com",
+        "global.stun.twilio.com",
+        "stun.sipgate.net",
+        "stun.freeswitch.org",
+        "stun.ekiga.net",
+        "stun.linphone.org",
+        "stun.voipbuster.com",
+        "stun.voipstunt.com",
+        "stun.voiparound.com",
+        "stun.counterpath.com",
+        "stun.counterpath.net",
+        "stun.1und1.de",
+        "stun.gmx.net"
+      ]
+    },
+    {
+      "tag": "stun_domain",
+      "type": "inline",
+      "behavior": "classical",
+      "payload": [
+        "DOMAIN-REGEX,(^|[.])stun[0-9]*[.]",
+        "DOMAIN-SUFFIX,stunprotocol.org"
+      ]
+    },
+    {
+      "tag": "stun_domain_dns",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.stunprotocol.org",
+        "stun.*.*",
+        "stun.*.*.*",
+        "stun1.*.*",
+        "stun1.*.*.*",
+        "stun2.*.*",
+        "stun2.*.*.*",
+        "stun3.*.*",
+        "stun3.*.*.*",
+        "stun4.*.*",
+        "stun4.*.*.*"
+      ]
+    },
+    {
+      "tag": "pikpak_access",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "access.mypikpak.com",
+        "access.pikpak.me",
+        "access.mypikpak.net",
+        "access.pikpakdrive.com",
+        "mypikpak.com",
+        "mypikpak.net",
+        "pikpak.me",
+        "pikpakdrive.com",
+        "www.mypikpak.com",
+        "web.mypikpak.com",
+        "user.mypikpak.com",
+        "api-drive.mypikpak.com",
+        "config.mypikpak.com",
+        "share.mypikpak.com",
+        "oauth.mypikpak.com"
+      ]
+    },
+    {
+      "tag": "pikpak_download_dns",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "*.mypikpak.com",
+        "*.mypikpak.net"
+      ]
+    },
+    {
+      "tag": "pikpak_download",
+      "type": "inline",
+      "behavior": "classical",
+      "payload": [
+        "DOMAIN-KEYWORD,dl-a10b-",
+        "DOMAIN-KEYWORD,dl-z01a-"
+      ]
+    },
+    {
+      "tag": "direct_extra",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.julebu.co",
+        "+.u2.dmhy.org",
+        "+.qingwapt.com",
+        "+.agsvpt.com",
+        "+.hifiti.com"
+      ]
+    },
+    {
+      "tag": "ai_extra_domain",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.lingq.com",
+        "+.youglish.com",
+        "+.deepl.com",
+        "+.chat.openai.com",
+        "+.grammarly.com",
+        "+.sci-hub.se",
+        "+.sci-hub.st",
+        "+.sci-hub.ru",
+        "+.sci-hub.ee",
+        "+.sci-hub.ren",
+        "+.sci-hub.wf",
+        "+.sci-hub.yt",
+        "+.sci-hub.box",
+        "+.sci-hub.red"
+      ]
+    },
+    {
+      "tag": "ai_extra_keyword",
+      "type": "inline",
+      "behavior": "classical",
+      "payload": [
+        "DOMAIN-KEYWORD,sci-hub"
+      ]
+    },
+    {
+      "tag": "proxy_extra_domain",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.presearch.com",
+        "+.presearch.org",
+        "+.edclub.com",
+        "+.typingclub.com"
+      ]
+    },
+    {
+      "tag": "google_compat",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.googleapis.cn",
+        "+.xn--ngstr-lra8j.com"
+      ]
+    },
+    {
+      "tag": "google_extra",
+      "type": "inline",
+      "behavior": "domain",
+      "payload": [
+        "+.gstatic.com",
+        "+.ai.google.dev",
+        "+.aistudio.google.com",
+        "+.labs.google.dev",
+        "+.makersuite.google.com",
+        "+.gemini.google.com",
+        "+.bard.google.com",
+        "+.generativeai.google",
+        "+.generativelanguage.googleapis.com",
+        "+.deepmind.com",
+        "+.deepmind.google",
+        "+.notebooklm.google.com",
+        "+.notebooklm.googleusercontent.com",
+        "+.clients6.google.com",
+        "+.geller-pa.googleapis.com",
+        "+.proactivebackend-pa.googleapis.com"
+      ]
+    },
+    {
+      "tag": "adblockmihomo",
+      "type": "http",
+      "behavior": "domain",
+      "format": "yaml",
+      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.yaml"
+    },
+    {
+      "tag": "httpdns_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/peiyingyao/Rule-for-OCD/master/rule/Clash/BlockHttpDNS/BlockHttpDNS_OCD_Domain.txt"
+    },
+    {
+      "tag": "private_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list"
+    },
+    {
+      "tag": "connectivity_check",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/connectivity-check.list"
+    },
+    {
+      "tag": "dustinwin_cn",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/cn.list"
+    },
+    {
+      "tag": "cn_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list"
+    },
+    {
+      "tag": "apple_cn_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list"
+    },
+    {
+      "tag": "pt_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-pt.list"
+    },
+    {
+      "tag": "public_tracker",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.list"
+    },
+    {
+      "tag": "trackerslist",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/trackerslist.list"
+    },
+    {
+      "tag": "proxy",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/proxy.list"
+    },
+    {
+      "tag": "gfw_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.list"
+    },
+    {
+      "tag": "geolocation-!cn",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.list"
+    },
+    {
+      "tag": "ai",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/ai.list"
+    },
+    {
+      "tag": "googleSite",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.list"
+    },
+    {
+      "tag": "googleplay_cn",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-cn.list"
+    },
+    {
+      "tag": "youtube_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list"
+    },
+    {
+      "tag": "tiktok_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list"
+    },
+    {
+      "tag": "netflix_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list"
+    },
+    {
+      "tag": "disney_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.list"
+    },
+    {
+      "tag": "telegram_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list"
+    },
+    {
+      "tag": "onedrive_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.list"
+    },
+    {
+      "tag": "github_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.list"
+    },
+    {
+      "tag": "microsoft_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list"
+    },
+    {
+      "tag": "speedtest_domain",
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ookla-speedtest.list"
+    }
+  ],
+  "geoip": [
+    {
+      "tag": "httpdns_ip",
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/peiyingyao/Rule-for-OCD/master/rule/Clash/BlockHttpDNS/BlockHttpDNS_OCD_IP.txt"
+    },
+    {
+      "tag": "private_ip",
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"
+    },
+    {
+      "tag": "cn_ip",
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
+    },
+    {
+      "tag": "telegram_ip",
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/telegramip.list"
+    },
+    {
+      "tag": "geoip_cloudflare",
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.list"
+    },
+    {
+      "tag": "geoip_netflix",
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list"
+    }
+  ]
+}

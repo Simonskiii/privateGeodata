@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+*.pyc
+*.dat
+*.sha256sum
+build-summary.json
